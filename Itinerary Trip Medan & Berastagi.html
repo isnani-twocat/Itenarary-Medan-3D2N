@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Itinerary Trip Medan & Berastagi (3 Hari 2 Malam)</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            pine: {
+              900: '#1E3F3B',
+              800: '#2C5E58',
+              700: '#37736C',
+              100: '#E7F0EE',
+              50: '#F2F7F6',
+            },
+            sand: '#F8F7F4',
+            terracotta: {
+              600: '#C26324',
+              500: '#D97736',
+              100: '#FBECE2',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F7F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-pine-800 selection:text-white">
+
+  <!-- Top Hero Header -->
+  <header class="bg-gradient-to-br from-pine-900 via-pine-900 to-pine-800 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-8 sm:pt-8 sm:pb-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-pine-100 text-xs font-medium mb-3 border border-white/15">
+            <i data-lucide="compass" class="w-3.5 h-3.5 text-terracotta-500"></i>
+            <span>3 Hari 2 Malam • Highland & City Escape</span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+            Itinerary Trip Medan & Berastagi
+          </h1>
+          <p class="text-pine-100/90 text-sm sm:text-base mt-1.5 max-w-2xl">
+            Panduan lengkap perjalanan darat, wisata dataran tinggi Berastagi, dan eksplorasi kuliner ikonik Kota Medan.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button
+            id="btn-reset-data"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white text-xs sm:text-sm font-medium transition border border-white/15 cursor-pointer"
+            title="Kembalikan semua status dan budget ke pengaturan awal"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Reset Data</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mt-6 sm:mt-8">
+        <!-- KPI 1: Total Durasi -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-wider text-pine-100/80">Total Durasi Aktivitas</p>
+            <p id="kpi-duration" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">49.5 Jam</p>
+            <p id="kpi-agenda-count" class="text-xs text-pine-100/80 mt-1">Terbagi dalam 21 agenda</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-terracotta-500/20 text-terracotta-500 border border-terracotta-500/30">
+            <i data-lucide="clock" class="w-5 h-5 text-amber-300"></i>
+          </div>
+        </div>
+
+        <!-- KPI 2: Progress Agenda -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-pine-100/80">Progress Agenda</p>
+              <p id="kpi-progress-text" class="font-display text-xl sm:text-2xl font-bold text-white mt-1">0 dari 21 selesai</p>
+            </div>
+            <span id="kpi-progress-percent" class="px-2.5 py-1 rounded-lg bg-emerald-400/20 text-emerald-200 text-xs font-bold">
+              0%
+            </span>
+          </div>
+          <div class="w-full bg-black/25 rounded-full h-2.5 mt-3 overflow-hidden">
+            <div id="kpi-progress-bar" class="bg-terracotta-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Estimasi vs Realisasi Budget -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 flex items-start justify-between">
+          <div class="min-w-0 pr-2">
+            <p class="text-xs font-medium uppercase tracking-wider text-pine-100/80">Estimasi vs Realisasi</p>
+            <p id="kpi-budget-est" class="font-display text-lg sm:text-xl font-bold text-white mt-1 truncate">Est: Rp 0</p>
+            <p id="kpi-budget-real" class="text-xs text-amber-200 font-medium mt-1 truncate">Realisasi: Rp 0</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-400/15 border border-emerald-400/25 shrink-0">
+            <i data-lucide="wallet" class="w-5 h-5 text-emerald-300"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Tabs -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2.5" role="tablist">
+        <button
+          type="button"
+          data-tab="itinerary"
+          class="nav-tab active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-pine-900 text-white shadow-xs"
+        >
+          <i data-lucide="calendar-days" class="w-4 h-4"></i>
+          <span>Jadwal Perjalanan</span>
+        </button>
+        <button
+          type="button"
+          data-tab="directory"
+          class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer text-stone-600 hover:bg-stone-100"
+        >
+          <i data-lucide="utensils" class="w-4 h-4"></i>
+          <span>Referensi Kuliner & Wisata</span>
+        </button>
+        <button
+          type="button"
+          data-tab="budget"
+          class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer text-stone-600 hover:bg-stone-100"
+        >
+          <i data-lucide="receipt" class="w-4 h-4"></i>
+          <span>Tracker Budget</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: JADWAL PERJALANAN ==================== -->
+    <section id="section-itinerary" class="space-y-6">
+      <!-- Filter & Search Controls -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-stone-200/70 space-y-4">
+        <!-- Day Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="day-filter-group">
+          <button type="button" data-day="all" class="day-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pine-900 text-white transition cursor-pointer">
+            Semua Hari
+          </button>
+          <button type="button" data-day="Day 1" class="day-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pine-50 text-pine-900 hover:bg-pine-100 transition cursor-pointer">
+            Day 1 (Perjalanan & Berastagi)
+          </button>
+          <button type="button" data-day="Day 2" class="day-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pine-50 text-pine-900 hover:bg-pine-100 transition cursor-pointer">
+            Day 2 (Wisata Berastagi & Medan)
+          </button>
+          <button type="button" data-day="Day 3" class="day-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pine-50 text-pine-900 hover:bg-pine-100 transition cursor-pointer">
+            Day 3 (Kuliner & Belanja Medan)
+          </button>
+        </div>
+
+        <!-- Search & Status Filter Row -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="itinerary-search"
+              placeholder="Cari kegiatan, lokasi, atau catatan (mis. Mikie, Pagi Sore, jaket)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 bg-sand/50 text-sm focus:outline-none focus:ring-2 focus:ring-pine-800 focus:bg-white transition"
+            />
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-sand p-1 rounded-xl border border-stone-200/80 self-start sm:self-auto" id="status-filter-group">
+            <button type="button" data-status="all" class="status-pill active px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-pine-900 shadow-xs transition cursor-pointer">
+              Semua
+            </button>
+            <button type="button" data-status="Belum" class="status-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-pine-900 transition cursor-pointer">
+              Belum
+            </button>
+            <button type="button" data-status="Selesai" class="status-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-pine-900 transition cursor-pointer">
+              Selesai
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Itinerary Timeline Container -->
+      <div id="itinerary-container" class="space-y-8">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: REFERENSI KULINER & WISATA ==================== -->
+    <section id="section-directory" class="hidden space-y-6">
+      <!-- Directory Filters -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-stone-200/70 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Area Pills -->
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Filter Area</span>
+            <div class="flex flex-wrap gap-2" id="dir-area-group">
+              <button type="button" data-area="all" class="dir-area-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pine-900 text-white transition cursor-pointer">
+                Semua Area (13)
+              </button>
+              <button type="button" data-area="Medan" class="dir-area-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pine-50 text-pine-900 hover:bg-pine-100 transition cursor-pointer">
+                Medan (7)
+              </button>
+              <button type="button" data-area="Berastagi" class="dir-area-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pine-50 text-pine-900 hover:bg-pine-100 transition cursor-pointer">
+                Berastagi (6)
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Pills -->
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Filter Kategori</span>
+            <div class="flex flex-wrap gap-2" id="dir-cat-group">
+              <button type="button" data-cat="all" class="dir-cat-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta-500 text-white transition cursor-pointer">
+                Semua Kategori
+              </button>
+              <button type="button" data-cat="Kuliner" class="dir-cat-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta-100 text-terracotta-600 hover:bg-terracotta-500 hover:text-white transition cursor-pointer">
+                Kuliner
+              </button>
+              <button type="button" data-cat="Kafe" class="dir-cat-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta-100 text-terracotta-600 hover:bg-terracotta-500 hover:text-white transition cursor-pointer">
+                Kafe
+              </button>
+              <button type="button" data-cat="Wisata" class="dir-cat-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta-100 text-terracotta-600 hover:bg-terracotta-500 hover:text-white transition cursor-pointer">
+                Wisata
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Directory Search -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="directory-search"
+            placeholder="Cari nama tempat, alamat jalan, atau rekomendasi..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 bg-sand/50 text-sm focus:outline-none focus:ring-2 focus:ring-pine-800 focus:bg-white transition"
+          />
+        </div>
+      </div>
+
+      <!-- Directory Cards Grid -->
+      <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TRACKER BUDGET ==================== -->
+    <section id="section-budget" class="hidden space-y-6">
+      <!-- Summary Totals Banner -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Total Estimasi Biaya</span>
+          <p id="budget-total-est" class="font-display text-2xl font-extrabold text-pine-900 mt-1">Rp 0</p>
+          <p class="text-xs text-stone-400 mt-1">Rencana anggaran perjalanan</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Total Realisasi Biaya</span>
+          <p id="budget-total-real" class="font-display text-2xl font-extrabold text-terracotta-600 mt-1">Rp 0</p>
+          <p class="text-xs text-stone-400 mt-1">Pengeluaran aktual tercatat</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Selisih (Estimasi - Realisasi)</span>
+          <p id="budget-total-diff" class="font-display text-2xl font-extrabold text-emerald-700 mt-1">Rp 0</p>
+          <p id="budget-diff-label" class="text-xs text-stone-500 mt-1">Sisa budget aman</p>
+        </div>
+      </div>
+
+      <!-- Visual Breakdown Bar by Category -->
+      <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display font-bold text-pine-900 text-base">Proporsi Anggaran per Kategori</h3>
+            <p class="text-xs text-stone-500">Berdasarkan nilai estimasi biaya (otomatis terbarui saat nominal diisi)</p>
+          </div>
+          <span id="budget-chart-note" class="text-xs font-medium text-pine-800 bg-pine-50 px-3 py-1 rounded-full self-start">
+            Isi nominal estimasi untuk melihat grafik
+          </span>
+        </div>
+        <div id="budget-breakdown-bar" class="w-full h-4 rounded-full bg-stone-100 overflow-hidden flex">
+          <!-- Colored segments rendered dynamically -->
+        </div>
+        <div id="budget-breakdown-legend" class="flex flex-wrap gap-3 pt-1 text-xs">
+          <!-- Legend items rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Budget Table & Add Custom Item -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display font-bold text-pine-900 text-lg">Rincian Pengeluaran Perjalanan</h3>
+            <p class="text-xs text-stone-500">Ketik nominal langsung pada kolom Estimasi atau Realisasi (otomatis tersimpan).</p>
+          </div>
+          <button
+            type="button"
+            id="btn-toggle-add-budget"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pine-900 hover:bg-pine-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer self-start sm:self-auto"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Tambah Item Biaya</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Add Custom Expense Form -->
+        <form id="form-add-budget" class="hidden bg-pine-50/70 p-4 sm:p-5 border-b border-stone-200/80 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-semibold text-pine-900 mb-1">Kategori</label>
+            <select id="new-budget-cat" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pine-800">
+              <option value="Transportasi">Transportasi</option>
+              <option value="Akomodasi">Akomodasi</option>
+              <option value="Tiket Wisata">Tiket Wisata</option>
+              <option value="Kuliner">Kuliner</option>
+              <option value="Belanja">Belanja</option>
+              <option value="Lain-lain">Lain-lain</option>
+            </select>
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-semibold text-pine-900 mb-1">Nama Item Pengeluaran</label>
+            <input type="text" id="new-budget-item" required placeholder="Contoh: Beli Durian Ucok" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pine-800" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-pine-900 mb-1">Estimasi (Rp)</label>
+            <input type="number" id="new-budget-est" min="0" step="1000" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pine-800" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-pine-900 mb-1">Realisasi (Rp)</label>
+            <input type="number" id="new-budget-real" min="0" step="1000" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pine-800" />
+          </div>
+          <div class="sm:col-span-1 flex gap-2">
+            <button type="submit" class="w-full py-2 px-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold transition cursor-pointer">
+              Simpan
+            </button>
+          </div>
+        </form>
+
+        <!-- Responsive Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sand border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                <th class="py-3.5 px-4">Kategori</th>
+                <th class="py-3.5 px-4">Item Pengeluaran</th>
+                <th class="py-3.5 px-4 min-w-[150px]">Estimasi Biaya (Rp)</th>
+                <th class="py-3.5 px-4 min-w-[150px]">Realisasi Biaya (Rp)</th>
+                <th class="py-3.5 px-4 text-right min-w-[130px]">Selisih (Rp)</th>
+                <th class="py-3.5 px-3 text-center w-12">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="budget-table-body" class="divide-y divide-stone-100 text-sm">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200/80 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <p>Itinerary Trip Medan & Berastagi (3 Hari 2 Malam) • Data tersimpan otomatis di perangkat Anda.</p>
+      <p class="font-medium text-pine-900">Selamat menikmati liburan di Sumatera Utara!</p>
+    </div>
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal (No browser confirm/alert) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4">
+      <div class="flex items-center gap-3 text-terracotta-600">
+        <div class="p-2.5 rounded-xl bg-terracotta-100">
+          <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-stone-900">Reset Semua Data?</h3>
+      </div>
+      <p class="text-sm text-stone-600 leading-relaxed">
+        Tindakan ini akan mengembalikan seluruh status checklist jadwal menjadi <strong>"Belum"</strong>, menghapus item budget tambahan, dan mengosongkan input nominal budget ke kondisi awal.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" id="btn-cancel-reset" class="px-4 py-2 rounded-xl border border-stone-200 text-stone-700 hover:bg-stone-100 text-sm font-semibold transition cursor-pointer">
+          Batal
+        </button>
+        <button type="button" id="btn-confirm-reset" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold transition cursor-pointer">
+          Ya, Reset Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-pine-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 border border-white/10">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">Tersimpan</span>
+  </div>
+
+  <script>
+    // ==================== EXACT DATA FROM EXCEL WORKBOOK ====================
+    const INITIAL_ITINERARY = [
+      // Day 1
+      { id: 1, day: 'Day 1', dayTitle: 'Day 1 • Perjalanan & Menuju Berastagi', time: '07.30 WIB', duration: 0.5, activity: 'Jemput Bidadari', location: 'Titik Jemput', mapUrl: '', notes: 'Pastikan barang bawaan & kebutuhan perjalanan siap', status: 'Belum' },
+      { id: 2, day: 'Day 1', dayTitle: 'Day 1 • Perjalanan & Menuju Berastagi', time: '08.00 – 13.30 WIB', duration: 5.5, activity: 'Perjalanan menuju Medan', location: 'Rute Darat ke Medan', mapUrl: '', notes: 'Estimasi perjalanan darat ± 5,5 jam', status: 'Belum' },
+      { id: 3, day: 'Day 1', dayTitle: 'Day 1 • Perjalanan & Menuju Berastagi', time: '13.30 – 15.00 WIB', duration: 1.5, activity: 'Rehat & Makan Siang', location: 'Kota Medan', mapUrl: '', notes: 'Isi tenaga & istirahat sejenak sebelum lanjut menanjak', status: 'Belum' },
+      { id: 4, day: 'Day 1', dayTitle: 'Day 1 • Perjalanan & Menuju Berastagi', time: '15.00 – 18.00 WIB', duration: 3.0, activity: 'Perjalanan ke Berastagi', location: 'Jl. Jamin Ginting', mapUrl: '', notes: 'Siapkan jaket karena udara mulai dingin', status: 'Belum' },
+      { id: 5, day: 'Day 1', dayTitle: 'Day 1 • Perjalanan & Menuju Berastagi', time: '18.00 WIB', duration: 0.5, activity: 'Check-in Penginapan', location: 'Berastagi', mapUrl: '', notes: 'Taruh barang dan beres-beres di penginapan', status: 'Belum' },
+      { id: 6, day: 'Day 1', dayTitle: 'Day 1 • Perjalanan & Menuju Berastagi', time: '18.30 WIB', duration: 1.0, activity: 'Salat & Istirahat Singkat', location: 'Penginapan Berastagi', mapUrl: '', notes: 'Salat Maghrib/Isya di penginapan', status: 'Belum' },
+      { id: 7, day: 'Day 1', dayTitle: 'Day 1 • Perjalanan & Menuju Berastagi', time: '19.30 – 20.30 WIB', duration: 1.0, activity: 'Makan Malam', location: 'Berastagi', mapUrl: '', notes: 'Cari kuliner hangat khas Berastagi (jagung bakar/bandrek)', status: 'Belum' },
+      { id: 8, day: 'Day 1', dayTitle: 'Day 1 • Perjalanan & Menuju Berastagi', time: '20.30 – 05.00 WIB', duration: 8.5, activity: 'Istirahat / Tidur', location: 'Penginapan Berastagi', mapUrl: '', notes: 'Istirahat cukup untuk aktivitas penuh esok hari', status: 'Belum' },
+
+      // Day 2
+      { id: 9, day: 'Day 2', dayTitle: 'Day 2 • Wisata Berastagi & Malam di Medan', time: '05.00 – 06.30 WIB', duration: 1.5, activity: 'Salat Subuh & Mandi', location: 'Penginapan Berastagi', mapUrl: '', notes: 'Persiapan pagi menikmati udara segar pegunungan', status: 'Belum' },
+      { id: 10, day: 'Day 2', dayTitle: 'Day 2 • Wisata Berastagi & Malam di Medan', time: '06.30 – 07.00 WIB', duration: 0.5, activity: 'Sarapan', location: 'Penginapan / Sekitar Berastagi', mapUrl: '', notes: 'Sarapan sebelum berangkat wisata', status: 'Belum' },
+      { id: 11, day: 'Day 2', dayTitle: 'Day 2 • Wisata Berastagi & Malam di Medan', time: '07.00 WIB', duration: 1.5, activity: 'Berangkat (Capcuss)', location: 'Bukit Kubu Berastagi (Opsi Pagi)', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJE-IFYZgDMTARVzKQbeDdi4k', notes: 'Bisa mampir Bukit Kubu / Lumbini sebelum Mikie buka', status: 'Belum' },
+      { id: 12, day: 'Day 2', dayTitle: 'Day 2 • Wisata Berastagi & Malam di Medan', time: '08.30 – 11.30 WIB', duration: 3.0, activity: 'Wisata ke Mikie Holiday', location: 'Mikie Holiday Resort & Hotel', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-TPz34oCMTARtjYwFjbLm0A', notes: 'Cek jam buka (weekend/libur buka pukul 10.00 WIB)', status: 'Belum' },
+      { id: 13, day: 'Day 2', dayTitle: 'Day 2 • Wisata Berastagi & Malam di Medan', time: '11.30 – 13.30 WIB', duration: 2.0, activity: 'Nongkrong di Kafe', location: 'Puncak Gundaling / Area Berastagi', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnTn_k40CMTARjG9qaK8l8Zw', notes: 'Makan siang sekaligus santai di kafe area Berastagi', status: 'Belum' },
+      { id: 14, day: 'Day 2', dayTitle: 'Day 2 • Wisata Berastagi & Malam di Medan', time: '13.30 – 16.00 WIB', duration: 2.5, activity: 'Perjalanan Pulang ke Medan', location: 'Jl. Jamin Ginting', mapUrl: '', notes: 'Turun kembali ke arah kota Medan (± 2–2,5 jam)', status: 'Belum' },
+      { id: 15, day: 'Day 2', dayTitle: 'Day 2 • Wisata Berastagi & Malam di Medan', time: '16.00 – 17.30 WIB', duration: 1.5, activity: 'Check-in Hotel & Mandi', location: 'Hotel Medan', mapUrl: '', notes: 'Istirahat sejenak, mandi, dan salat Ashar/Maghrib', status: 'Belum' },
+      { id: 16, day: 'Day 2', dayTitle: 'Day 2 • Wisata Berastagi & Malam di Medan', time: '18.00 – 20.00 WIB', duration: 2.0, activity: 'Makan & Nongkrong di Caffe Ruma', location: 'RUMMI Social House (Caffe Ruma)', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJT1HYGI4vMTARnRhCiJLIZpw', notes: 'Catatan: status di Maps tutup sementara, cek sebelum ke lokasi', isWarning: true, status: 'Belum' },
+      { id: 17, day: 'Day 2', dayTitle: 'Day 2 • Wisata Berastagi & Malam di Medan', time: '20.00 – 22.00 WIB', duration: 2.0, activity: 'Jalan-jalan di Car Free Night', location: 'Kesawan / Lapangan Merdeka', mapUrl: '', notes: 'Suasana malam kota Medan (ramai saat malam Minggu)', status: 'Belum' },
+      { id: 18, day: 'Day 2', dayTitle: 'Day 2 • Wisata Berastagi & Malam di Medan', time: '22.00 WIB', duration: 8.0, activity: 'Kembali ke Hotel & Istirahat', location: 'Hotel Medan', mapUrl: '', notes: 'Istirahat malam sebelum jadwal santai hari terakhir', status: 'Belum' },
+
+      // Day 3
+      { id: 19, day: 'Day 3', dayTitle: 'Day 3 • Kuliner Medan & Belanja Oleh-oleh', time: '08.00 – 10.00 WIB', duration: 2.0, activity: 'Bangun & Persiapan Check-out', location: 'Hotel Medan', mapUrl: '', notes: 'Santai pagi, sarapan ringan, dan packing barang', status: 'Belum' },
+      { id: 20, day: 'Day 3', dayTitle: 'Day 3 • Kuliner Medan & Belanja Oleh-oleh', time: '10.30 – 12.00 WIB', duration: 1.5, activity: 'Makan di Restoran Pagi Sore', location: 'Pagi Sore Medan @Kejaksaan', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEfY7IgAxMTARsRb5ODlhvJc', notes: 'Hidangan Padang legendaris Medan untuk makan siang awal', status: 'Belum' },
+      { id: 21, day: 'Day 3', dayTitle: 'Day 3 • Kuliner Medan & Belanja Oleh-oleh', time: '12.00 – 15.00 WIB', duration: 3.0, activity: 'Jalan-jalan ke Mall', location: 'Mall di Medan', mapUrl: '', notes: 'Belanja oleh-oleh, ngopi, atau jalan santai sebelum pulang', status: 'Belum' },
+    ];
+
+    const DIRECTORY_SPOTS = [
+      { area: 'Medan', category: 'Kuliner', name: 'Ucok Durian', address: 'Jl. K.H. Wahid Hasyim No.30-32, Medan Baru', hours: '24 Jam (Setiap hari)', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJeayAASsuMTAR47BO7DUshgs', notes: 'Cocok untuk penutup malam atau camilan durian kapan saja' },
+      { area: 'Medan', category: 'Kuliner', name: 'Mie Aceh Titi Bobrok', address: 'Jl. Setia Budi No.17 D, Medan Sunggal', hours: 'Sen–Kam & Sab–Min: 11.00–22.30 | Jum: 14.00–22.30', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJW4rCJTcuMTAR0IuV2imT5mo', notes: 'Makan siang atau makan malam hangat berbumbu rempah' },
+      { area: 'Medan', category: 'Kuliner', name: 'Wajir Seafood', address: 'Jl. Kol. Sugiono No.3i, Medan Maimun', hours: 'Sen–Sab: 16.00–22.30 | Min: 11.00–22.30', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJeZ9DXsoxMTAR96vCFq0Vu3Q', notes: 'Makan malam seafood kasual ramai-ramai' },
+      { area: 'Medan', category: 'Kuliner', name: 'Semarang Medan', address: 'Jl. Semarang No.76, Medan Kota', hours: 'Setiap hari: 18.00–01.00 WIB', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJQQAwR7QxMTARXIA5Jqz202c', notes: 'Kuliner malam & tempat nongkrong larut malam' },
+      { area: 'Medan', category: 'Kuliner', name: 'Hasnah Kuliner', address: 'Jl. Sei Asahan No.77, Medan Selayang', hours: 'Sen–Jum: 10.00–22.00 | Sab–Min: 09.00–23.00', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJG9DO6VsvMTARZLk9anSYPjc', notes: 'Makan santai praktis di area Medan Selayang' },
+      { area: 'Medan', category: 'Kuliner', name: 'Pagi Sore Medan @Kejaksaan', address: 'Jl. Kejaksaan No.16, Medan Petisah', hours: 'Setiap hari: 10.00–22.00 WIB', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEfY7IgAxMTARsRb5ODlhvJc', notes: 'Masakan Padang legendaris untuk makan siang Day 3' },
+      { area: 'Medan', category: 'Kafe', name: 'RUMMI Social House (Caffe Ruma)', address: 'Jl. Gajah Mada Baru No.12, Medan Petisah', hours: 'Tutup sementara (cek info terbaru)', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJT1HYGI4vMTARnRhCiJLIZpw', notes: 'Status di Google Maps tutup sementara, siapkan kafe alternatif', isWarning: true },
+      { area: 'Berastagi', category: 'Wisata', name: 'Mikie Holiday Resort & Hotel', address: 'Jl. Jamin Ginting, Sempajaya, Berastagi', hours: 'Resort 24 jam | Funland weekend/libur mulai 10.00', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-TPz34oCMTARtjYwFjbLm0A', notes: 'Cek jadwal operasional Funland sesuai hari kunjungan' },
+      { area: 'Berastagi', category: 'Wisata', name: 'Puncak Gundaling', address: 'Gundaling I, Kec. Berastagi', hours: 'Sen–Sab: 09.00–18.00 | Min: 08.30–18.00', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnTn_k40CMTARjG9qaK8l8Zw', notes: 'Panorama perbukitan & udara sejuk pagi/siang' },
+      { area: 'Berastagi', category: 'Wisata', name: 'Gundaling Skyhill Berastagi', address: 'Gundaling, Kec. Berastagi', hours: 'Setiap hari: 07.00–22.00 WIB', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJW9yyFAADMTARNHK4tauP9Es', notes: 'Jembatan kaca & menara pandang, bagus saat sore' },
+      { area: 'Berastagi', category: 'Wisata', name: 'Taman Alam Lumbini Berastagi', address: 'Jl. Barusjahe, Dolat Rayat, Kab. Karo', hours: 'Setiap hari: 09.00–17.00 WIB', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJdeItwhADMTARB_MDpsk2008', notes: 'Pagoda emas & taman asri, cocok pagi hingga siang' },
+      { area: 'Berastagi', category: 'Wisata', name: 'Puncak Tangke Tabu', address: 'Jl. Jaranguda, Sempajaya, Berastagi', hours: 'Setiap hari: 07.00–19.00 WIB', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJz24c8LgDMTARNGv9tZBhirI', notes: 'Perbukitan terbuka untuk bersantai pagi/sore' },
+      { area: 'Berastagi', category: 'Wisata', name: 'Bukit Kubu Berastagi', address: 'Jl. Jamin Ginting, Sempajaya, Berastagi', hours: '24 Jam (Setiap hari)', mapUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJE-IFYZgDMTARVzKQbeDdi4k', notes: 'Padang rumput luas untuk piknik santai pagi/sore' },
+    ];
+
+    const INITIAL_BUDGET = [
+      { id: 1, category: 'Transportasi', item: 'BBM / Transportasi PP & Keliling', est: 0, real: 0, isDefault: true },
+      { id: 2, category: 'Akomodasi', item: 'Penginapan Berastagi (1 Malam)', est: 0, real: 0, isDefault: true },
+      { id: 3, category: 'Akomodasi', item: 'Hotel Medan (1 Malam)', est: 0, real: 0, isDefault: true },
+      { id: 4, category: 'Tiket Wisata', item: 'Tiket Masuk Mikie Holiday & Wisata Lain', est: 0, real: 0, isDefault: true },
+      { id: 5, category: 'Kuliner', item: 'Makan & Jajan Day 1', est: 0, real: 0, isDefault: true },
+      { id: 6, category: 'Kuliner', item: 'Makan & Ngopi Day 2 (Caffe Berastagi & Caffe Ruma)', est: 0, real: 0, isDefault: true },
+      { id: 7, category: 'Kuliner', item: 'Makan Day 3 (Restoran Pagi Sore)', est: 0, real: 0, isDefault: true },
+      { id: 8, category: 'Belanja', item: 'Oleh-oleh & Belanja Mall', est: 0, real: 0, isDefault: true },
+      { id: 9, category: 'Lain-lain', item: 'Parkir & Dana Darurat', est: 0, real: 0, isDefault: true },
+    ];
+
+    // ==================== STATE MANAGEMENT (LOCALSTORAGE) ====================
+    const STORAGE_KEYS = {
+      ITINERARY: 'medan_berastagi_itinerary_v2',
+      BUDGET: 'medan_berastagi_budget_v2',
+    };
+
+    let state = {
+      itinerary: [],
+      budget: [],
+      filters: {
+        day: 'all',
+        status: 'all',
+        search: '',
+        dirArea: 'all',
+        dirCat: 'all',
+        dirSearch: '',
+      },
+    };
+
+    function loadState() {
+      try {
+        const savedItinerary = localStorage.getItem(STORAGE_KEYS.ITINERARY);
+        const savedBudget = localStorage.getItem(STORAGE_KEYS.BUDGET);
+
+        if (savedItinerary) {
+          const parsedStatusMap = JSON.parse(savedItinerary);
+          state.itinerary = INITIAL_ITINERARY.map((item) => ({
+            ...item,
+            status: parsedStatusMap[item.id] || item.status,
+          }));
+        } else {
+          state.itinerary = JSON.parse(JSON.stringify(INITIAL_ITINERARY));
+        }
+
+        if (savedBudget) {
+          state.budget = JSON.parse(savedBudget);
+        } else {
+          state.budget = JSON.parse(JSON.stringify(INITIAL_BUDGET));
+        }
+      } catch (err) {
+        console.error('Gagal membaca localStorage:', err);
+        state.itinerary = JSON.parse(JSON.stringify(INITIAL_ITINERARY));
+        state.budget = JSON.parse(JSON.stringify(INITIAL_BUDGET));
+      }
+    }
+
+    function saveItineraryState() {
+      try {
+        const statusMap = {};
+        state.itinerary.forEach((item) => {
+          statusMap[item.id] = item.status;
+        });
+        localStorage.setItem(STORAGE_KEYS.ITINERARY, JSON.stringify(statusMap));
+      } catch (err) {
+        console.error('Gagal menyimpan status itinerary:', err);
+      }
+    }
+
+    function saveBudgetState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.BUDGET, JSON.stringify(state.budget));
+      } catch (err) {
+        console.error('Gagal menyimpan data budget:', err);
+      }
+    }
+
+    // ==================== HELPER FUNCTIONS ====================
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      const sign = n < 0 ? '-' : '';
+      return sign + 'Rp ' + Math.abs(Math.round(n)).toLocaleString('id-ID');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2200);
+    }
+
+    // ==================== UPDATE TOP KPI DASHBOARD ====================
+    function updateKPIs() {
+      // 1. Duration & Count
+      const totalDuration = state.itinerary.reduce((acc, item) => acc + item.duration, 0);
+      const totalAgendas = state.itinerary.length;
+      document.getElementById('kpi-duration').textContent = `${totalDuration.toFixed(1)} Jam`;
+      document.getElementById('kpi-agenda-count').textContent = `Terbagi dalam ${totalAgendas} agenda`;
+
+      // 2. Progress
+      const completedCount = state.itinerary.filter((i) => i.status === 'Selesai').length;
+      const percent = totalAgendas > 0 ? Math.round((completedCount / totalAgendas) * 100) : 0;
+      document.getElementById('kpi-progress-text').textContent = `${completedCount} dari ${totalAgendas} selesai`;
+      document.getElementById('kpi-progress-percent').textContent = `${percent}%`;
+      document.getElementById('kpi-progress-bar').style.width = `${percent}%`;
+
+      // 3. Budget Summary
+      const totalEst = state.budget.reduce((sum, row) => sum + (Number(row.est) || 0), 0);
+      const totalReal = state.budget.reduce((sum, row) => sum + (Number(row.real) || 0), 0);
+      document.getElementById('kpi-budget-est').textContent = `Est: ${formatRupiah(totalEst)}`;
+      document.getElementById('kpi-budget-real').textContent = `Realisasi: ${formatRupiah(totalReal)}`;
+    }
+
+    // ==================== RENDER TAB 1: ITINERARY ====================
+    function renderItinerary() {
+      const container = document.getElementById('itinerary-container');
+      const { day, status, search } = state.filters;
+      const query = search.trim().toLowerCase();
+
+      const filtered = state.itinerary.filter((item) => {
+        const matchDay = day === 'all' || item.day === day;
+        const matchStatus = status === 'all' || item.status === status;
+        const matchQuery =
+          !query ||
+          item.activity.toLowerCase().includes(query) ||
+          item.location.toLowerCase().includes(query) ||
+          item.notes.toLowerCase().includes(query) ||
+          item.time.toLowerCase().includes(query);
+        return matchDay && matchStatus && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-stone-200/80 shadow-xs">
+            <div class="w-12 h-12 rounded-2xl bg-pine-50 text-pine-800 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="calendar-x" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-stone-800 text-base">Tidak ada jadwal yang cocok</h3>
+            <p class="text-xs sm:text-sm text-stone-500 mt-1">Coba ubah filter hari, status, atau kata kunci pencarian.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      // Group by Day
+      const groups = {};
+      filtered.forEach((item) => {
+        if (!groups[item.day]) {
+          groups[item.day] = {
+            title: item.dayTitle,
+            items: [],
+          };
+        }
+        groups[item.day].items.push(item);
+      });
+
+      let html = '';
+      Object.keys(groups).forEach((dayKey) => {
+        const group = groups[dayKey];
+        const dayTotalHours = group.items.reduce((s, i) => s + i.duration, 0);
+        const dayCompleted = group.items.filter((i) => i.status === 'Selesai').length;
+
+        html += `
+          <div class="space-y-4">
+            <!-- Day Section Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b-2 border-pine-900/15">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-xl bg-pine-900 text-white font-display font-bold text-xs sm:text-sm">
+                  ${dayKey}
+                </span>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-pine-900">
+                  ${group.title.replace(`${dayKey} • `, '')}
+                </h2>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-medium text-stone-500">
+                <span class="inline-flex items-center gap-1">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-terracotta-500"></i>
+                  ${dayTotalHours.toFixed(1)} Jam
+                </span>
+                <span>•</span>
+                <span class="text-pine-800 font-semibold">${dayCompleted}/${group.items.length} Selesai</span>
+              </div>
+            </div>
+
+            <!-- Timeline Cards -->
+            <div class="relative pl-4 sm:pl-6 border-l-2 border-pine-800/20 space-y-3.5">
+              ${group.items
+                .map((item) => {
+                  const isDone = item.status === 'Selesai';
+                  return `
+                    <div class="relative rounded-2xl p-4 sm:p-5 transition-all border ${
+                      isDone
+                        ? 'bg-pine-50/70 border-pine-800/25 opacity-90'
+                        : 'bg-white border-stone-200/80 shadow-xs hover:shadow-md hover:border-pine-800/30'
+                    }">
+                      <!-- Timeline Dot -->
+                      <span class="absolute -left-[23px] sm:-left-[31px] top-6 w-3.5 h-3.5 rounded-full border-2 border-white shadow-xs ${
+                        isDone ? 'bg-emerald-600' : 'bg-terracotta-500'
+                      }"></span>
+
+                      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <!-- Left & Center Info -->
+                        <div class="space-y-2 flex-1">
+                          <!-- Time & Duration Badges -->
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-pine-100 text-pine-900 font-semibold text-xs">
+                              <i data-lucide="clock" class="w-3.5 h-3.5 text-pine-800"></i>
+                              ${item.time}
+                            </span>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 font-medium text-xs">
+                              ${item.duration} jam
+                            </span>
+                            ${
+                              item.isWarning
+                                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold text-xs border border-amber-300/70">
+                                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                                    Perlu Cek Status Buka
+                                  </span>`
+                                : ''
+                            }
+                          </div>
+
+                          <!-- Activity Title -->
+                          <h3 class="font-display font-bold text-base sm:text-lg ${
+                            isDone ? 'line-through text-stone-500' : 'text-stone-900'
+                          }">
+                            ${item.activity}
+                          </h3>
+
+                          <!-- Location & Map Button -->
+                          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-stone-600">
+                            <span class="inline-flex items-center gap-1.5 font-medium text-pine-800">
+                              <i data-lucide="map-pin" class="w-4 h-4 text-terracotta-500 shrink-0"></i>
+                              ${item.location}
+                            </span>
+                            ${
+                              item.mapUrl
+                                ? `<a
+                                    href="${item.mapUrl}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-pine-900 hover:bg-pine-800 text-white text-xs font-semibold transition shadow-2xs"
+                                  >
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    Buka Google Maps
+                                  </a>`
+                                : ''
+                            }
+                          </div>
+
+                          <!-- Notes / Tips -->
+                          <div class="text-xs sm:text-sm rounded-xl p-2.5 ${
+                            item.isWarning
+                              ? 'bg-amber-50/90 text-amber-900 border border-amber-200/80'
+                              : 'bg-sand text-stone-600'
+                          }">
+                            <span class="font-semibold text-stone-700">Tips:</span> ${item.notes}
+                          </div>
+                        </div>
+
+                        <!-- Right Action: Interactive Status Toggle -->
+                        <div class="flex items-center justify-between lg:justify-end gap-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-stone-100 shrink-0">
+                          <span class="text-xs font-medium text-stone-400 lg:hidden">Status Agenda:</span>
+                          <div class="inline-flex rounded-xl p-1 bg-stone-100 border border-stone-200/80">
+                            <button
+                              type="button"
+                              onclick="setItineraryStatus(${item.id}, 'Belum')"
+                              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                                !isDone
+                                  ? 'bg-white text-stone-800 shadow-xs'
+                                  : 'text-stone-500 hover:text-stone-800'
+                              }"
+                            >
+                              Belum
+                            </button>
+                            <button
+                              type="button"
+                              onclick="setItineraryStatus(${item.id}, 'Selesai')"
+                              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1 ${
+                                isDone
+                                  ? 'bg-emerald-600 text-white shadow-xs'
+                                  : 'text-stone-500 hover:text-emerald-700'
+                              }"
+                            >
+                              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                              Selesai
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    window.setItineraryStatus = function (id, newStatus) {
+      const target = state.itinerary.find((item) => item.id === id);
+      if (!target || target.status === newStatus) return;
+      target.status = newStatus;
+      saveItineraryState();
+      updateKPIs();
+      renderItinerary();
+      showToast(newStatus === 'Selesai' ? `Agenda "${target.activity}" selesai!` : `Status "${target.activity}" diubah ke Belum`);
+    };
+
+    // ==================== RENDER TAB 2: DIRECTORY ====================
+    function renderDirectory() {
+      const grid = document.getElementById('directory-grid');
+      const { dirArea, dirCat, dirSearch } = state.filters;
+      const query = dirSearch.trim().toLowerCase();
+
+      const filtered = DIRECTORY_SPOTS.filter((spot) => {
+        const matchArea = dirArea === 'all' || spot.area === dirArea;
+        const matchCat = dirCat === 'all' || spot.category === dirCat;
+        const matchQuery =
+          !query ||
+          spot.name.toLowerCase().includes(query) ||
+          spot.address.toLowerCase().includes(query) ||
+          spot.notes.toLowerCase().includes(query);
+        return matchArea && matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-stone-200/80 shadow-xs">
+            <h3 class="font-display font-bold text-stone-800 text-base">Tempat tidak ditemukan</h3>
+            <p class="text-xs sm:text-sm text-stone-500 mt-1">Coba reset filter area atau kategori untuk melihat semua 13 rekomendasi.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((spot) => {
+          const isBerastagi = spot.area === 'Berastagi';
+          let catBadgeClass = 'bg-amber-100 text-amber-800';
+          if (spot.category === 'Wisata') catBadgeClass = 'bg-emerald-100 text-emerald-800';
+          if (spot.category === 'Kafe') catBadgeClass = 'bg-purple-100 text-purple-800';
+
+          return `
+            <article class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <!-- Top Badges -->
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold ${
+                    isBerastagi ? 'bg-pine-100 text-pine-900' : 'bg-terracotta-100 text-terracotta-600'
+                  }">
+                    <i data-lucide="${isBerastagi ? 'mountain' : 'building-2'}" class="w-3.5 h-3.5"></i>
+                    ${spot.area}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${catBadgeClass}">
+                    ${spot.category}
+                  </span>
+                </div>
+
+                <!-- Spot Name -->
+                <h3 class="font-display font-bold text-lg text-stone-900 leading-snug">
+                  ${spot.name}
+                </h3>
+
+                <!-- Address & Hours -->
+                <div class="space-y-2 text-xs sm:text-sm text-stone-600">
+                  <div class="flex items-start gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-terracotta-500 shrink-0 mt-0.5"></i>
+                    <span>${spot.address}</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <i data-lucide="clock" class="w-4 h-4 text-pine-800 shrink-0 mt-0.5"></i>
+                    <span class="${spot.isWarning ? 'text-amber-700 font-semibold' : ''}">${spot.hours}</span>
+                  </div>
+                </div>
+
+                <!-- Recommendation Note -->
+                <div class="p-3 rounded-xl text-xs leading-relaxed ${
+                  spot.isWarning
+                    ? 'bg-amber-50 text-amber-900 border border-amber-200'
+                    : 'bg-sand text-stone-600'
+                }">
+                  ${spot.notes}
+                </div>
+              </div>
+
+              <!-- Map Action -->
+              <a
+                href="${spot.mapUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-pine-900 hover:bg-pine-800 text-white text-xs sm:text-sm font-semibold transition"
+              >
+                <i data-lucide="map" class="w-4 h-4"></i>
+                <span>Buka Google Maps</span>
+              </a>
+            </article>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    // ==================== RENDER TAB 3: BUDGET TRACKER ====================
+    const CATEGORY_COLORS = {
+      Transportasi: '#1E3F3B',
+      Akomodasi: '#2C5E58',
+      'Tiket Wisata': '#D97736',
+      Kuliner: '#EAB308',
+      Belanja: '#0EA5E9',
+      'Lain-lain': '#64748B',
+    };
+
+    function renderBudget() {
+      const tbody = document.getElementById('budget-table-body');
+
+      tbody.innerHTML = state.budget
+        .map((row) => {
+          const est = Number(row.est) || 0;
+          const real = Number(row.real) || 0;
+          const diff = est - real;
+          const diffColor =
+            diff < 0 ? 'text-rose-600 font-bold' : diff > 0 ? 'text-emerald-700 font-semibold' : 'text-stone-500';
+
+          return `
+            <tr class="hover:bg-sand/60 transition">
+              <td class="py-3 px-4 whitespace-nowrap">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-pine-50 text-pine-900">
+                  <span class="w-2 h-2 rounded-full" style="background-color: ${CATEGORY_COLORS[row.category] || '#64748B'}"></span>
+                  ${row.category}
+                </span>
+              </td>
+              <td class="py-3 px-4 font-medium text-stone-800">
+                ${row.item}
+              </td>
+              <td class="py-3 px-4">
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-stone-400">Rp</span>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="${est || ''}"
+                    placeholder="0"
+                    oninput="updateBudgetValue(${row.id}, 'est', this.value)"
+                    class="w-full pl-8 pr-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-sm text-right font-medium focus:outline-none focus:ring-2 focus:ring-pine-800"
+                  />
+                </div>
+              </td>
+              <td class="py-3 px-4">
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-stone-400">Rp</span>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="${real || ''}"
+                    placeholder="0"
+                    oninput="updateBudgetValue(${row.id}, 'real', this.value)"
+                    class="w-full pl-8 pr-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-sm text-right font-medium focus:outline-none focus:ring-2 focus:ring-terracotta-500"
+                  />
+                </div>
+              </td>
+              <td id="budget-diff-${row.id}" class="py-3 px-4 text-right whitespace-nowrap ${diffColor}">
+                ${formatRupiah(diff)}
+              </td>
+              <td class="py-3 px-3 text-center">
+                ${
+                  !row.isDefault
+                    ? `<button
+                        type="button"
+                        onclick="deleteBudgetRow(${row.id})"
+                        class="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                        title="Hapus item"
+                      >
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>`
+                    : `<span class="text-xs text-stone-300">—</span>`
+                }
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      updateBudgetTotalsOnly();
+      lucide.createIcons();
+    }
+
+    function updateBudgetTotalsOnly() {
+      const totalEst = state.budget.reduce((sum, r) => sum + (Number(r.est) || 0), 0);
+      const totalReal = state.budget.reduce((sum, r) => sum + (Number(r.real) || 0), 0);
+      const totalDiff = totalEst - totalReal;
+
+      document.getElementById('budget-total-est').textContent = formatRupiah(totalEst);
+      document.getElementById('budget-total-real').textContent = formatRupiah(totalReal);
+
+      const diffEl = document.getElementById('budget-total-diff');
+      const diffLabel = document.getElementById('budget-diff-label');
+      diffEl.textContent = formatRupiah(totalDiff);
+
+      if (totalDiff < 0) {
+        diffEl.className = 'font-display text-2xl font-extrabold text-rose-600 mt-1';
+        diffLabel.textContent = 'Realisasi melebihi estimasi';
+      } else {
+        diffEl.className = 'font-display text-2xl font-extrabold text-emerald-700 mt-1';
+        diffLabel.textContent = totalEst === 0 ? 'Belum ada nominal diisi' : 'Anggaran masih terkendali';
+      }
+
+      // Visual Breakdown Bar
+      const bar = document.getElementById('budget-breakdown-bar');
+      const legend = document.getElementById('budget-breakdown-legend');
+      const note = document.getElementById('budget-chart-note');
+
+      if (totalEst <= 0) {
+        bar.innerHTML = '';
+        legend.innerHTML = '';
+        note.textContent = 'Isi nominal estimasi untuk melihat grafik';
+      } else {
+        note.textContent = `Total Rencana: ${formatRupiah(totalEst)}`;
+        const catTotals = {};
+        state.budget.forEach((r) => {
+          const val = Number(r.est) || 0;
+          if (val > 0) {
+            catTotals[r.category] = (catTotals[r.category] || 0) + val;
+          }
+        });
+
+        let barHtml = '';
+        let legendHtml = '';
+        Object.keys(catTotals).forEach((cat) => {
+          const pct = ((catTotals[cat] / totalEst) * 100).toFixed(1);
+          const color = CATEGORY_COLORS[cat] || '#64748B';
+          barHtml += `<div style="width: ${pct}%; background-color: ${color}" title="${cat}: ${pct}%" class="h-full transition-all duration-300"></div>`;
+          legendHtml += `
+            <div class="inline-flex items-center gap-1.5 bg-sand px-2.5 py-1 rounded-lg border border-stone-200/70">
+              <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${color}"></span>
+              <span class="font-semibold text-stone-700">${cat}:</span>
+              <span class="text-stone-600">${pct}% (${formatRupiah(catTotals[cat])})</span>
+            </div>
+          `;
+        });
+        bar.innerHTML = barHtml;
+        legend.innerHTML = legendHtml;
+      }
+
+      updateKPIs();
+    }
+
+    window.updateBudgetValue = function (id, field, rawValue) {
+      const target = state.budget.find((r) => r.id === id);
+      if (!target) return;
+      target[field] = Math.max(0, Number(rawValue) || 0);
+
+      // Update row difference cell directly without losing input focus
+      const diff = (Number(target.est) || 0) - (Number(target.real) || 0);
+      const diffCell = document.getElementById(`budget-diff-${id}`);
+      if (diffCell) {
+        diffCell.textContent = formatRupiah(diff);
+        diffCell.className = `py-3 px-4 text-right whitespace-nowrap ${
+          diff < 0 ? 'text-rose-600 font-bold' : diff > 0 ? 'text-emerald-700 font-semibold' : 'text-stone-500'
+        }`;
+      }
+
+      saveBudgetState();
+      updateBudgetTotalsOnly();
+    };
+
+    window.deleteBudgetRow = function (id) {
+      state.budget = state.budget.filter((r) => r.id !== id);
+      saveBudgetState();
+      renderBudget();
+      showToast('Item pengeluaran dihapus');
+    };
+
+    // ==================== EVENT LISTENERS & INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateKPIs();
+      renderItinerary();
+      renderDirectory();
+      renderBudget();
+
+      // Main Navigation Tabs
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const sections = {
+        itinerary: document.getElementById('section-itinerary'),
+        directory: document.getElementById('section-directory'),
+        budget: document.getElementById('section-budget'),
+      };
+
+      navTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetKey = tab.dataset.tab;
+          navTabs.forEach((t) => {
+            t.classList.remove('active', 'bg-pine-900', 'text-white', 'shadow-xs');
+            t.classList.add('text-stone-600', 'hover:bg-stone-100');
+          });
+          tab.classList.add('active', 'bg-pine-900', 'text-white', 'shadow-xs');
+          tab.classList.remove('text-stone-600', 'hover:bg-stone-100');
+
+          Object.keys(sections).forEach((key) => {
+            sections[key].classList.toggle('hidden', key !== targetKey);
+          });
+        });
+      });
+
+      // Tab 1: Day Filter Pills
+      document.querySelectorAll('.day-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.day-pill').forEach((p) => {
+            p.classList.remove('active', 'bg-pine-900', 'text-white');
+            p.classList.add('bg-pine-50', 'text-pine-900');
+          });
+          pill.classList.add('active', 'bg-pine-900', 'text-white');
+          pill.classList.remove('bg-pine-50', 'text-pine-900');
+          state.filters.day = pill.dataset.day;
+          renderItinerary();
+        });
+      });
+
+      // Tab 1: Status Filter Pills
+      document.querySelectorAll('.status-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.status-pill').forEach((p) => {
+            p.classList.remove('active', 'bg-white', 'text-pine-900', 'shadow-xs');
+            p.classList.add('text-stone-600');
+          });
+          pill.classList.add('active', 'bg-white', 'text-pine-900', 'shadow-xs');
+          pill.classList.remove('text-stone-600');
+          state.filters.status = pill.dataset.status;
+          renderItinerary();
+        });
+      });
+
+      // Tab 1: Search Input
+      document.getElementById('itinerary-search').addEventListener('input', (e) => {
+        state.filters.search = e.target.value;
+        renderItinerary();
+      });
+
+      // Tab 2: Area Filter Pills
+      document.querySelectorAll('.dir-area-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.dir-area-pill').forEach((p) => {
+            p.classList.remove('active', 'bg-pine-900', 'text-white');
+            p.classList.add('bg-pine-50', 'text-pine-900');
+          });
+          pill.classList.add('active', 'bg-pine-900', 'text-white');
+          pill.classList.remove('bg-pine-50', 'text-pine-900');
+          state.filters.dirArea = pill.dataset.area;
+          renderDirectory();
+        });
+      });
+
+      // Tab 2: Category Filter Pills
+      document.querySelectorAll('.dir-cat-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.dir-cat-pill').forEach((p) => {
+            p.classList.remove('active', 'bg-terracotta-500', 'text-white');
+            p.classList.add('bg-terracotta-100', 'text-terracotta-600');
+          });
+          pill.classList.add('active', 'bg-terracotta-500', 'text-white');
+          pill.classList.remove('bg-terracotta-100', 'text-terracotta-600');
+          state.filters.dirCat = pill.dataset.cat;
+          renderDirectory();
+        });
+      });
+
+      // Tab 2: Search Input
+      document.getElementById('directory-search').addEventListener('input', (e) => {
+        state.filters.dirSearch = e.target.value;
+        renderDirectory();
+      });
+
+      // Tab 3: Toggle Add Budget Form
+      const formAddBudget = document.getElementById('form-add-budget');
+      document.getElementById('btn-toggle-add-budget').addEventListener('click', () => {
+        formAddBudget.classList.toggle('hidden');
+      });
+
+      formAddBudget.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cat = document.getElementById('new-budget-cat').value;
+        const item = document.getElementById('new-budget-item').value.trim();
+        const est = Math.max(0, Number(document.getElementById('new-budget-est').value) || 0);
+        const real = Math.max(0, Number(document.getElementById('new-budget-real').value) || 0);
+
+        if (!item) return;
+
+        state.budget.push({
+          id: Date.now(),
+          category: cat,
+          item,
+          est,
+          real,
+          isDefault: false,
+        });
+
+        saveBudgetState();
+        renderBudget();
+        formAddBudget.reset();
+        formAddBudget.classList.add('hidden');
+        showToast(`Item "${item}" ditambahkan`);
+      });
+
+      // Reset Modal Handlers
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-reset-data').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEYS.ITINERARY);
+        localStorage.removeItem(STORAGE_KEYS.BUDGET);
+        loadState();
+        updateKPIs();
+        renderItinerary();
+        renderBudget();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+        showToast('Semua data berhasil di-reset ke awal');
+      });
+    });
+  </script>
+</body>
+</html>
